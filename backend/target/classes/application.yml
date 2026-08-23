@@ -1,0 +1,40 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: expense-ai
+  datasource:
+    url: jdbc:mysql://localhost:3306/expense_ai?useSSL=false&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: root
+    password: Rahul@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# ---------------------------------------------------------------------
+# GenAI provider configuration.
+# If ai.provider.api-key is left empty:
+#   - expense categorization falls back to keyword rules (CategoryDictionary)
+#   - chat queries fall back to keyword/month-name parsing (ChatQueryService)
+#   - receipt scanning is disabled with a clear "enter manually" message,
+#     since it genuinely requires a vision-capable model
+#
+# To enable full AI features (PowerShell):
+#   $env:AI_API_KEY = "sk-xxxxxxxxxxxxxxxxxxxx"
+# ---------------------------------------------------------------------
+ai:
+  provider:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1/chat/completions}
+    model: ${AI_MODEL:gpt-4o-mini}

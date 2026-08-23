@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Ledger AI - Expense Manager",
+    "description": "API collection for the AI Expense & Invoice Manager. No authentication required.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8095" }
+  ],
+  "item": [
+    {
+      "name": "Create expense (AI auto-categorizes if category omitted)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vendor\": \"Delta Airlines\",\n  \"amount\": 245.00,\n  \"description\": \"Flight to conference\",\n  \"expenseDate\": \"2026-08-10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List all expenses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "Category breakdown (for chart)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/summary"
+      }
+    },
+    {
+      "name": "Extract receipt (AI vision)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/expenses/extract-receipt",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chat: ask about spending",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"How much did I spend on Travel this month?\"\n}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper-50: #FDFCF8;
+  --color-paper-100: #FAF7F0;
+  --color-paper-200: #F1ECDE;
+  --color-ink-900: #16221E;
+  --color-ink-700: #2C3B34;
+  --color-ink-500: #5C6E64;
+  --color-ink-400: #8A988F;
+
+  --color-ledger-600: #0F5132;
+  --color-ledger-500: #1F7A50;
+  --color-ledger-400: #2FA36C;
+
+  --color-gold-500: #C9A24B;
+  --color-gold-400: #DBB968;
+
+  --color-rose-500: #C6564A;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --shadow-paper: 0 1px 2px rgba(22,34,30,0.04), 0 12px 32px -12px rgba(22,34,30,0.12);
+  --shadow-lift: 0 1px 2px rgba(22,34,30,0.06), 0 24px 48px -20px rgba(22,34,30,0.22);
+
+  --radius-xl2: 1.25rem;
+
+  --animate-rise: rise 0.4s ease-out both;
+  --animate-bob: bob 4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #FAF7F0;
+  color: #16221E;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-thumb { background: #C9A24B; border-radius: 9px; }
+::-webkit-scrollbar-track { background: #F1ECDE; }
+
+:focus-visible {
+  outline: 2px solid #0F5132;
+  outline-offset: 2px;
+}
+
+.paper-texture {
+  background-image: radial-gradient(circle at 1px 1px, rgba(22,34,30,0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
